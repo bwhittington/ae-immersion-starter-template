@@ -1,0 +1,13 @@
+{
+  "name": "03-fullstack",
+  "private": true,
+  "packageManager": "pnpm@11.0.9",
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "wait-on": "^9.0.6"
+  },
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,green \"dotnet watch run --project packages/Api --launch-profile http\" \"wait-on -t 120000 http://127.0.0.1:5286/ && pnpm --filter web dev\"",
+    "build": "dotnet build Fullstack.sln -c Release && pnpm --filter web build"
+  }
+}
